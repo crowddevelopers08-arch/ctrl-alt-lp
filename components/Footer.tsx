@@ -1,64 +1,52 @@
-const supportLinks = [
-  "Getting started",
-  "Help center",
-  "Server status",
-  "Report a bug",
-  "Chat support",
+const quickLinks = [
+  { label: "Weight Management Programme", href: "#weight-programme" },
+  { label: "Book a Consultation", href: "#appointment" },
+  { label: "Our Approach", href: "#how-it-works" },
+  { label: "FAQs", href: "#faq" },
 ];
 
-const companyLinks = ["About", "Contact us", "Careers", "Culture", "Blog"];
-
-const socials = [
-  { icon: "fa-brands fa-facebook-f", href: "#" },
-  { icon: "fa-brands fa-instagram", href: "#" },
-  { icon: "fa-brands fa-linkedin", href: "#" },
-  { icon: "fa-brands fa-youtube", href: "#" },
+const companyLinks = [
+  { label: "Weight Management", href: "#weight-management" },
+  { label: "Services", href: "#services" },
+  { label: "Contact Us", href: "#appointment" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
 ];
+
 
 export default function Footer() {
   return (
     <footer className="pt-5 sm:pt-[50px] relative z-[1] overflow-hidden bg-[var(--light-bg)]">
-      {/* Meet The Doctor CTA */}
+      {/* CTA Banner */}
       <div className="container">
-        <div className="p-[30px] md:py-[50px] md:px-[60px] bg-[var(--secondary)] rounded-3xl">
-          <div className="row g-3 items-center justify-center">
-            <div className="lg:w-5/12 w-full">
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-[1.1]">
-                Meet The Doctor
+        <div data-reveal data-reveal-delay="0" className="p-[30px] md:py-[50px] md:px-[60px] bg-[var(--secondary)] rounded-3xl">
+          <div className="row g-3 items-center">
+            <div className="lg:w-7/12 w-full mb-4 lg:mb-0">
+              <h2 className="text-2xl sm:text-3xl md:text-[40px] font-bold text-white leading-[1.15] mb-3">
+                Start Working Towards a Healthier You Today.
               </h2>
-            </div>
-            <div className="lg:w-1/3 md:w-7/12 sm:w-2/3 w-full">
-              <h3 className="text-lg sm:text-2xl md:text-2xl font-bold text-white">
-                Best In The Best
-              </h3>
-              <p className="font-medium text-sm sm:text-lg text-white/80">
-                Providing the Best Plans and Support for Your Weight Loss
-                Journey.
+              <p className="font-medium text-sm sm:text-base text-white/80 leading-[1.7] mb-0">
+                Your health journey deserves more than a one-size-fits-all approach. Explore personalised weight management guidance at Sparsh Integrative Medical Centre.
               </p>
             </div>
-            <div className="lg:w-1/4 md:w-5/12 sm:w-1/3 w-full flex lg:justify-end">
+            <div className="lg:w-5/12 w-full flex flex-col sm:flex-row flex-wrap gap-3 lg:justify-end">
+              <a href="#appointment" className="btn-gradient sm:btn-gradient-lg w-full sm:w-auto text-center justify-center whitespace-nowrap">
+                Book Your Consultation
+              </a>
               <a
-                href="#"
-                className="w-[100px] h-[100px] md:w-[140px] md:h-[140px] rounded-2xl flex items-center justify-center relative z-[1] ml-auto"
-                style={{
-                  background:
-                    "var(--gradient-primary)",
-                }}
+                href="tel:+916301889254"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 sm:px-6 rounded-xl border-2 border-white/30 text-white font-semibold text-sm sm:text-base hover:bg-white/10 transition-colors w-full sm:w-auto whitespace-nowrap"
               >
-                <div
-                  className="absolute top-1/2 left-1/2 w-[95%] h-[95%] bg-[var(--secondary)] -z-[1] rounded-2xl"
-                  style={{
-                    transform: "translate(-50%, -50%)",
-                  }}
-                />
-                <i className="fa-solid fa-arrow-up-right-from-square text-4xl md:text-5xl text-white" />
+                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+                </svg>
+                Talk to Our Wellness Team
               </a>
             </div>
           </div>
         </div>
 
         {/* Footer Content */}
-        <div className="pt-[50px] sm:pt-20 sm:pb-[30px]">
+        <div data-reveal data-reveal-delay="100" className="pt-[50px] sm:pt-20 sm:pb-[30px]">
           <div className="row justify-between">
             {/* Logo & Info */}
             <div className="xl:w-1/4 w-full">
@@ -72,20 +60,8 @@ export default function Footer() {
                 </a>
               </div>
               <p className="text-sm mb-5 leading-[1.7]">
-                Lorem ipsum dolor sit amet consectetur adipiscing elit aliquam
+                Take the first step towards healthier habits and sustainable lifestyle improvements.
               </p>
-              <ul className="flex gap-2.5">
-                {socials.map((social, i) => (
-                  <li key={i}>
-                    <a
-                      className="w-[45px] h-[45px] leading-[45px] text-center text-sm block rounded-full bg-white text-[var(--primary)] hover:text-white hover:bg-[var(--primary)] transition-colors"
-                      href={social.href}
-                    >
-                      <i className={social.icon} />
-                    </a>
-                  </li>
-                ))}
-              </ul>
             </div>
 
             {/* Links Columns */}
@@ -94,19 +70,19 @@ export default function Footer() {
                 {/* Support */}
                 <div className="xl:w-1/4 sm:w-1/3 w-full">
                   <h2 className="text-xl leading-[1.2] mb-4 font-semibold">
-                    Support
+                    Quick Links
                   </h2>
                   <ul>
-                    {supportLinks.map((link) => (
+                    {quickLinks.map((link) => (
                       <li
-                        key={link}
+                        key={link.label}
                         className="relative py-2 text-sm leading-5 font-medium"
                       >
                         <a
-                          href="#"
+                          href={link.href}
                           className="block hover:text-[var(--primary)] transition-colors"
                         >
-                          {link}
+                          {link.label}
                         </a>
                       </li>
                     ))}
@@ -120,21 +96,15 @@ export default function Footer() {
                   </h2>
                   <ul>
                     <li className="relative py-2 text-sm leading-5 font-medium mb-2.5">
-                      <a href="tel:+11234567890" className="flex gap-2 items-start capitalize">
+                      <a href="tel:+916301889254" className="flex gap-2 items-start">
                         <i className="fa-solid fa-phone text-[var(--primary)] text-lg mt-0.5" />
-                        +1 123 456 7890
+                        +91 6301889254
                       </a>
                     </li>
                     <li className="relative py-2 text-sm leading-5 font-medium mb-2.5">
-                      <a href="mailto:info@example.com" className="flex gap-2 items-start capitalize">
-                        <i className="fa-solid fa-envelope text-[var(--primary)] text-lg mt-0.5" />
-                        info@example.com
-                      </a>
-                    </li>
-                    <li className="relative py-2 text-sm leading-5 font-medium mb-2.5">
-                      <a href="#" className="flex gap-2 items-start capitalize">
+                      <a href="#" className="flex gap-2 items-start">
                         <i className="fa-solid fa-map-pin text-[var(--primary)] text-lg mt-0.5" />
-                        794 Mcallister St San Francisco, 94102
+                        Chilkur Balaji Temple Road, Hyderabad.
                       </a>
                     </li>
                   </ul>
@@ -148,14 +118,14 @@ export default function Footer() {
                   <ul>
                     {companyLinks.map((link) => (
                       <li
-                        key={link}
+                        key={link.label}
                         className="relative py-2 text-sm leading-5 font-medium"
                       >
                         <a
-                          href="#"
+                          href={link.href}
                           className="block hover:text-[var(--primary)] transition-colors"
                         >
-                          {link}
+                          {link.label}
                         </a>
                       </li>
                     ))}
@@ -173,22 +143,22 @@ export default function Footer() {
           <div className="row items-center">
             <div className="lg:w-1/2 w-full lg:text-left text-center">
               <p className="text-sm font-medium mb-0">
-                © 2026{" "}
+                © {new Date().getFullYear()}{" "}
                 <a href="#" className="text-[var(--primary)]">
-                  DexignZone
-                </a>{" "}
-                Theme. All Rights Reserved.
+                  Ctrl Alt Heal | Sparsh
+                </a>
+                . All Rights Reserved.
               </p>
             </div>
             <div className="lg:w-1/2 w-full lg:text-right text-center">
               <div className="flex items-center justify-center md:justify-center xl:justify-end mt-4 lg:mt-0">
                 <p className="text-sm font-medium mb-0">
                   All Rights Reserved |{" "}
-                  <a href="#" className="hover:text-[var(--primary)]">
+                  <a href="/privacy-policy" className="hover:text-[var(--primary)]">
                     Terms and Conditions
                   </a>{" "}
                   |{" "}
-                  <a href="#" className="hover:text-[var(--primary)]">
+                  <a href="/privacy-policy" className="hover:text-[var(--primary)]">
                     Privacy Policy
                   </a>
                 </p>

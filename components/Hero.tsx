@@ -24,11 +24,11 @@ export default function Hero() {
       <div className="absolute -bottom-[250px] -right-[250px] w-[450px] h-[450px] rounded-full blur-[340px] max-xl:hidden" style={{ background: "var(--gradient-primary-180)" }} />
 
       <div className="w-full max-w-[1500px] mx-auto px-5 sm:px-10 xl:px-25 h-full relative z-[1]">
-        <div className="row items-end h-full">
-          {/* Left Content */}
-          <div className="lg:w-[54%] w-full self-center">
-            <div className="relative z-[1] mb-[30px] lg:mb-0">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl 2xl:text-6xl font-bold mb-3 mt-2 text-[var(--secondary)]">
+        <div className="flex flex-col lg:flex-row lg:items-end h-full">
+          {/* Title - shows first on mobile */}
+          <div className="lg:w-[54%] w-full self-center order-1 lg:order-1">
+            <div className="relative z-[1] mb-5 lg:mb-0">
+              <h1 data-reveal data-reveal-delay="0" className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl 2xl:text-6xl font-bold mb-3 mt-2 text-[var(--secondary)]">
                 Your Weight Loss Journey Starts With the{" "}
                 <span className="relative inline-block text-[var(--primary)]">
                   Right Approach.
@@ -43,13 +43,26 @@ export default function Hero() {
                   </svg>
                 </span>
               </h1>
-              <p className="text-base sm:text-lg xl:text-xl font-normal mb-5 lg:mb-[30px] text-[var(--secondary)]">
+
+              {/* Image - shows second on mobile, stays right on desktop */}
+              <div className="lg:hidden my-5">
+                <div className="relative">
+                  <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-3/4 h-3/4 -z-[1] rounded-tl-[200px] shadow-xl" style={{ background: "var(--gradient-primary-180)" }} />
+                  <img
+                    src="/images/ctrl-atlt-hero.png"
+                    alt="Hero"
+                    className="w-full max-w-[400px] mx-auto"
+                  />
+                </div>
+              </div>
+
+              <p data-reveal data-reveal-delay="150" className="text-base sm:text-lg xl:text-xl font-normal mb-5 lg:mb-[30px] text-[var(--secondary)]">
                 Managing weight is not just about dieting or exercise. At
                 Sparsh Integrative Medical Centre, explore personalised weight
                 management programmes with health assessments, nutrition
                 guidance and lifestyle recommendations for sustainable goals.
               </p>
-              <div className="hero-highlights mb-5 lg:mb-[30px] overflow-hidden rounded-full bg-white/70 px-4 py-2 shadow-sm" aria-label="Programme highlights">
+              <div data-reveal data-reveal-delay="300" className="hero-highlights mb-5 lg:mb-[30px] overflow-hidden rounded-full bg-white/70 px-4 py-2 shadow-sm" aria-label="Programme highlights">
                 <div className="hero-highlights-track flex w-max items-center gap-6">
                   {[...highlights, ...highlights].map((highlight, index) => (
                     <span key={`${highlight}-${index}`} className="inline-flex items-center gap-2 whitespace-nowrap text-sm font-semibold text-[var(--secondary)]">
@@ -61,35 +74,28 @@ export default function Hero() {
                   ))}
                 </div>
               </div>
-              <div className="flex flex-wrap items-center gap-[30px]">
+              <div data-reveal data-reveal-delay="450" className="flex flex-wrap items-center gap-[30px]">
                 <a
                   href="#appointment"
                   className="btn-gradient btn-gradient-lg shadow-lg shadow-[rgba(255,81,82,0.3)]"
                 >
-                  Book Your Weight Management Consultation
+                  <span className="hidden sm:inline">Book Your Weight Management Consultation</span>
+                  <span className="sm:hidden">Book Your Consultation</span>
                 </a>
-                <button className="flex items-center text-lg font-medium group">
-                  {/* <span className="w-[60px] h-[60px] leading-[60px] text-center rounded-full text-[var(--primary)] bg-white shadow-lg mr-2.5 flex items-center justify-center">
-                    <i className="fa fa-play" />
-                  </span>
-                  <span className="text-lg font-medium text-[var(--secondary)] group-hover:text-[var(--primary)] transition-colors">
-                    View Programme Highlights
-                  </span> */}
-                </button>
               </div>
             </div>
           </div>
 
-          {/* Right Image */}
-          <div className="lg:w-[46%] w-full">
+          {/* Right Image - desktop only */}
+          <div className="lg:w-[46%] w-full hidden lg:block order-2" data-reveal data-reveal-delay="200">
             <div className="relative z-[1]">
               <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-3/4 h-3/4 -z-[1] rounded-tl-[260px] shadow-xl" style={{ background: "var(--gradient-primary-180)" }} />
               <img
-                src={`${IMG_BASE}/images/hero-banner/1.png`}
+                src="/images/ctrl-atlt-hero.png"
                 alt="Hero"
                 className="w-full max-w-[700px] mx-auto lg:mx-0"
               />
-              {/* Running icon circle */}
+              {/* Icon circle */}
               <div className="absolute top-[15%] right-0 sm:right-[-30px] lg:right-0 xl:right-0 2xl:right-[30px] w-20 h-20 sm:w-[150px] sm:h-[150px] bg-white rounded-full flex justify-center items-center shadow-lg">
                 <svg className="brand-mark w-12 sm:w-20" width="80" height="55" viewBox="0 0 80 55" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M24.6761 5.4661H49.3598C50.0084 5.4661 50.534 4.94032 50.534 4.2917C50.534 3.64309 50.0084 3.11731 49.3598 3.11731H24.6761C24.0275 3.11731 23.5017 3.64309 23.5017 4.2917C23.5017 4.94032 24.0275 5.4661 24.6761 5.4661Z" fill="var(--primary)"/>
