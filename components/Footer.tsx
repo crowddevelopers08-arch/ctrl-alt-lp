@@ -157,10 +157,6 @@ export default function Footer() {
                 <p className="text-sm font-medium mb-0">
                   All Rights Reserved |{" "}
                   <a href="/privacy-policy" className="hover:text-[var(--primary)]">
-                    Terms and Conditions
-                  </a>{" "}
-                  |{" "}
-                  <a href="/privacy-policy" className="hover:text-[var(--primary)]">
                     Privacy Policy
                   </a>
                 </p>

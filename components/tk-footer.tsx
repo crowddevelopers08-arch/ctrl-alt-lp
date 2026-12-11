@@ -18,10 +18,6 @@ export default function TkFooter() {
             <div className="flex items-center justify-center md:justify-center xl:justify-end mt-4 lg:mt-0">
               <p className="text-sm font-medium mb-0">
                 <a href="/privacy-policy" className="hover:text-[var(--primary)]">
-                  Terms and Conditions
-                </a>{" "}
-                |{" "}
-                <a href="/privacy-policy" className="hover:text-[var(--primary)]">
                   Privacy Policy
                 </a>
               </p>

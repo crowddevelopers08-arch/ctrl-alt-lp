@@ -79,7 +79,7 @@ function ContactCTA() {
           Get Started
         </a>
         <a
-          href="tel:+919999999999"
+          href="tel:+916301889254"
           className="wm-call-wrapper flex items-center gap-1.5 bg-white border border-black/10 text-[var(--secondary)] font-semibold text-[13px] py-2.5 px-4 rounded-[10px] no-underline"
         >
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
