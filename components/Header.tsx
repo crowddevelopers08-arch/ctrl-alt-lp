@@ -8,7 +8,7 @@ export default function Header() {
   return (
     <header className="absolute top-0 left-0 w-full z-50 border-b border-black/10">
       <div className="w-full max-w-[1600px] mx-auto px-5 sm:px-10 xl:px-25">
-        <div className="flex items-center h-24 sm:h-[106px]">
+        <div className="relative flex items-center h-24 sm:h-[106px]">
           {/* Logo */}
           <a href="#" className="flex items-center h-full shrink-0" aria-label="Ctrl Alt Health home">
             <img
@@ -19,7 +19,7 @@ export default function Header() {
           </a>
 
           {/* Desktop Nav */}
-          <nav className="ml-auto hidden lg:flex items-center rounded-full bg-[#fff1ea] px-2 py-2 shadow-sm">
+          <nav className="absolute left-1/2 -translate-x-1/2 hidden lg:flex items-center rounded-full bg-[#fff1ea] px-1.5 py-1.5 shadow-sm">
             {[
               { label: "Home", href: "#" },
               { label: "Weight Management", href: "#weight-management" },
@@ -30,7 +30,7 @@ export default function Header() {
               <a
                 key={item.label}
                 href={item.href}
-                className="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-[17px] font-medium text-[var(--secondary)] hover:bg-white/70 hover:text-[var(--primary)] transition-colors"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2.5 text-[16px] font-medium text-[var(--secondary)] hover:bg-white/70 hover:text-[var(--primary)] transition-colors"
               >
                 {item.label}
                 {index > 0 && (
@@ -43,7 +43,7 @@ export default function Header() {
           </nav>
 
           {/* Appointment Button */}
-          <div className="ml-5 max-md:!ml-auto flex items-center gap-4">
+          <div className="ml-auto flex items-center gap-4">
             <a href="#appointment" className="btn-gradient hidden sm:inline-block">
               Appointment
             </a>

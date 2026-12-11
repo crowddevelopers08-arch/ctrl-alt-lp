@@ -37,42 +37,28 @@ const servicesData = [
   },
 ];
 
-function ServiceCard({ service, index }: { service: typeof servicesData[number]; index: number }) {
+function ServiceCard({ service }: { service: typeof servicesData[number] }) {
   return (
     <div className="shrink-0 w-[300px] sm:w-[340px] lg:w-[380px]">
       <div
-        className="relative rounded-2xl min-h-[375px] h-full overflow-hidden bg-center bg-cover group"
+        className="relative rounded-2xl min-h-[375px] h-full overflow-hidden bg-center bg-cover"
         style={{ backgroundImage: `url(${service.bgImage})` }}
       >
-        {/* Overlay */}
-        <div className="absolute inset-0 rounded-2xl bg-white transition-all duration-700 group-hover:bg-transparent" />
+        {/* Always-visible image overlay keeps every card readable without hover. */}
         <div
-          className="absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-700 group-hover:opacity-100"
+          className="absolute inset-0 rounded-2xl"
           style={{
-            background: "linear-gradient(90deg, rgba(255, 81, 82, 0.85) 0%, rgba(255, 178, 102, 0.85) 100%)",
+            background: "linear-gradient(180deg, rgba(24, 17, 17, 0.12) 0%, rgba(24, 17, 17, 0.72) 100%)",
           }}
         />
 
         <div className="relative z-[1] flex flex-col h-full p-[35px]">
-          {/* Number */}
-          <div
-            className="w-[70px] h-[70px] rounded-2xl flex justify-center items-center shadow-md transition-all duration-300 group-hover:bg-white/20 group-hover:shadow-lg"
-            style={{
-              background: "linear-gradient(135deg, rgba(255, 81, 82, 0.12), rgba(255, 178, 102, 0.08))",
-              boxShadow: "0 10px 30px rgba(255, 81, 82, 0.1)",
-            }}
-          >
-            <span className="text-2xl font-bold text-[var(--primary)] transition-colors duration-300 group-hover:text-white">
-              0{index + 1}
-            </span>
-          </div>
-
           {/* Text */}
           <div className="mt-auto">
-            <h3 className="text-2xl font-semibold mb-1 transition-colors duration-300 group-hover:text-white">
+            <h3 className="text-2xl font-semibold mb-1 text-white">
               {service.title}
             </h3>
-            <p className="text-base mb-0 transition-colors duration-300 group-hover:text-white/90">
+            <p className="text-base mb-0 text-white/90">
               {service.desc}
             </p>
           </div>
@@ -143,7 +129,7 @@ export default function Services() {
       >
         <div ref={trackRef} className="flex gap-[20px] sm:gap-[30px] w-max pl-4">
           {doubled.map((service, i) => (
-            <ServiceCard key={`${service.title}-${i}`} service={service} index={i % servicesData.length} />
+            <ServiceCard key={`${service.title}-${i}`} service={service} />
           ))}
         </div>
       </div>

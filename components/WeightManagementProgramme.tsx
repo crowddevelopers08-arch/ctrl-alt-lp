@@ -275,13 +275,13 @@ export default function WeightManagementProgramme() {
                     onClick={() => setActive(area.id)}
                     className={`wm-tab${active === area.id ? " active" : ""}`}
                   >
-                    <span className={`block text-[10px] font-bold tracking-[0.25em] uppercase mb-1 ${active === area.id ? "text-[var(--primary)]" : "opacity-30"}`}>
+                    <span className={`block text-[10px] font-bold tracking-[0.25em] uppercase mb-1 ${active === area.id ? "text-[var(--primary)]" : "text-[var(--secondary)]"}`}>
                       {area.number}
                     </span>
-                    <span className={`block text-[13px] font-semibold leading-tight ${active === area.id ? "text-[var(--heading)]" : "opacity-55"}`}>
+                    <span className={`block text-[13px] font-semibold leading-tight ${active === area.id ? "text-[var(--heading)]" : "text-[var(--heading)]"}`}>
                       {area.name}
                     </span>
-                    <span className={`block text-[10px] font-medium tracking-[0.2em] uppercase mt-1 ${active === area.id ? "text-[var(--primary)]" : "opacity-25"}`}>
+                    <span className={`block text-[10px] font-medium tracking-[0.2em] uppercase mt-1 ${active === area.id ? "text-[var(--primary)]" : "text-[var(--secondary)]"}`}>
                       {area.tag}
                     </span>
                   </button>
