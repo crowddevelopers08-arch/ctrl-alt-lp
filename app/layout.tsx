@@ -15,23 +15,23 @@ export const metadata: Metadata = {
       icons: {
     icon: [
       {
-        url: "/ctrl-alt/app/layout.tsx",
+        url: "/logo-ctrl.jpeg",
         sizes: "any",
       },
       {
-        url: "/ctrl-alt/app/layout.tsx",
+        url: "/logo-ctrl.jpeg",
         sizes: "16x16",
         type: "image/png",
       },
       {
-        url: "/ctrl-alt/app/layout.tsx",
+        url: "/logo-ctrl.jpeg",
         sizes: "32x32",
         type: "image/png",
       },
     ],
     apple: [
       {
-        url: "/ctrl-alt/app/layout.tsx",
+        url: "/logo-ctrl.jpeg",
         sizes: "180x180",
         type: "image/png",
       },
@@ -39,13 +39,13 @@ export const metadata: Metadata = {
     other: [
       {
         rel: "icon",
-        url: "/ctrl-alt/app/layout.tsx",
+        url: "/logo-ctrl.jpeg",
         sizes: "192x192",
         type: "image/png",
       },
       {
         rel: "icon",
-        url: "/ctrl-alt/app/layout.tsx",
+        url: "/logo-ctrl.jpeg",
         sizes: "512x512",
         type: "image/png",
       },
