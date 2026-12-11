@@ -5,6 +5,8 @@ const quickLinks = [
   { label: "FAQs", href: "#faq" },
 ];
 
+const copyrightYear = 2026;
+
 const companyLinks = [
   { label: "Weight Management", href: "#weight-management" },
   { label: "Services", href: "#services" },
@@ -143,7 +145,7 @@ export default function Footer() {
           <div className="row items-center">
             <div className="lg:w-1/2 w-full lg:text-left text-center">
               <p className="text-sm font-medium mb-0">
-                © {new Date().getFullYear()}{" "}
+                © {copyrightYear}{" "}
                 <a href="#" className="text-[var(--primary)]">
                   Ctrl Alt Heal | Sparsh
                 </a>

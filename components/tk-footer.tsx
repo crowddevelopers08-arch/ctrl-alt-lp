@@ -1,3 +1,5 @@
+const copyrightYear = 2026;
+
 export default function TkFooter() {
   return (
     <div className="py-[30px] bg-white text-base border-t border-black/5">
@@ -5,7 +7,7 @@ export default function TkFooter() {
         <div className="row items-center">
           <div className="lg:w-1/2 w-full lg:text-left text-center">
             <p className="text-sm font-medium mb-0">
-              © {new Date().getFullYear()}{" "}
+              © {copyrightYear}{" "}
               <a href="/" className="text-[var(--primary)]">
                 Ctrl Alt Heal | Sparsh
               </a>

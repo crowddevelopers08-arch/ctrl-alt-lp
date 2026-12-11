@@ -12,6 +12,45 @@ export const metadata: Metadata = {
   title: "ClinicMaster - Fat Loss & Weight Management",
   description:
     "ClinicMaster is a responsive template for weight loss clinics, fat loss centers, obesity treatment, fitness coaches and wellness websites.",
+      icons: {
+    icon: [
+      {
+        url: "/ctrl-alt/app/layout.tsx",
+        sizes: "any",
+      },
+      {
+        url: "/ctrl-alt/app/layout.tsx",
+        sizes: "16x16",
+        type: "image/png",
+      },
+      {
+        url: "/ctrl-alt/app/layout.tsx",
+        sizes: "32x32",
+        type: "image/png",
+      },
+    ],
+    apple: [
+      {
+        url: "/ctrl-alt/app/layout.tsx",
+        sizes: "180x180",
+        type: "image/png",
+      },
+    ],
+    other: [
+      {
+        rel: "icon",
+        url: "/ctrl-alt/app/layout.tsx",
+        sizes: "192x192",
+        type: "image/png",
+      },
+      {
+        rel: "icon",
+        url: "/ctrl-alt/app/layout.tsx",
+        sizes: "512x512",
+        type: "image/png",
+      },
+    ],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

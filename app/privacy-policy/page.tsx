@@ -1,6 +1,8 @@
 import TkNav from "@/components/tk-nav";
 import TkFooter from "@/components/tk-footer";
 
+const effectiveYear = 2026;
+
 const sections = [
   {
     title: "1. Introduction",
@@ -77,7 +79,7 @@ export default function PrivacyPolicy() {
                 Privacy Policy
               </h1>
               <p className="text-sm text-[var(--body)] mt-3">
-                Effective Date: {new Date().getFullYear()}
+                Effective Date: {effectiveYear}
               </p>
             </div>
 
