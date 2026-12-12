@@ -29,7 +29,7 @@ export default function Home() {
       {/* <PlayVideo /> */}
       {/* <Testimonials /> */}
       {/* <WhyChooseUs /> */}
-      {/* <Doctors /> */}
+      <Doctors />
       <Appointment />
       <FAQ />
       {/* <Blogs /> */}

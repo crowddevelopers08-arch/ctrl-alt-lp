@@ -119,10 +119,10 @@ export default function PrivacyPolicy() {
                       <p className="text-sm sm:text-base text-[var(--body)] leading-[1.8] mb-1">
                         <strong>Phone:</strong>{" "}
                         <a
-                          href="tel:+916301889254"
+                          href="tel:+919247599953"
                           className="text-[var(--primary)] hover:underline"
                         >
-                          +91 6301889254
+                          +91 9247599953
                         </a>
                       </p>
                       <p className="text-sm sm:text-base text-[var(--body)] leading-[1.8] mb-0">

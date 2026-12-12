@@ -2,67 +2,61 @@
 
 import { useState } from "react";
 
-const IMG_BASE = "https://clinicmaster.dexignzone.com/tailwind/demo/fatloss";
-
 const doctors = [
   {
-    name: "Dr. Sophia Taylor",
-    role: "Nutrition Specialist",
-    image: `${IMG_BASE}/images/team/img1.webp`,
+    name: "Dr. Amit",
+    role: "",
+    image: "/images/ctrl-doctor-1.jpeg",
   },
   {
-    name: "Dr. James Anderson",
-    role: "Obesity Medicine",
-    image: `${IMG_BASE}/images/team/img2.webp`,
+    name: "Dr. Priyanka Gupta",
+    role: "",
+    image: "/images/ctrl-doctor-2.jpeg",
   },
   {
-    name: "Dr. Michael Carter",
-    role: "Internal Medicine",
-    image: `${IMG_BASE}/images/team/img3.webp`,
-  },
-  {
-    name: "Dr. Emily Brown",
-    role: "Nutrition Specialist",
-    image: `${IMG_BASE}/images/team/img4.webp`,
+    name: "Dr. Ajay K Saji",
+    role: "",
+    image: "/images/ctrl-doctor-3.jpeg",
   },
 ];
 
 const socials = [
-  { icon: "fa-brands fa-linkedin-in", href: "#" },
-  { icon: "fab fa-instagram", href: "#" },
-  { icon: "fa-brands fa-x-twitter", href: "#" },
-  { icon: "fa-brands fa-facebook-f", href: "#" },
+  { icon: "fa-brands fa-linkedin-in", href: "https://in.linkedin.com/company/ctrlaltheal-wellness" },
+  { icon: "fab fa-instagram", href: "https://www.instagram.com/ctrlaltheal?igshid=YmMyMTA2M2Y%3D" },
+  { icon: "fa-brands fa-x-twitter", href: "https://x.com/Ctrlaltheal_com?t=xvglqoJZod7i1i7LEAyEXg&s=08" },
+  { icon: "fa-brands fa-facebook-f", href: "https://www.facebook.com/CtrlaltHeal/" },
 ];
 
 export default function Doctors() {
   const [activeIndex, setActiveIndex] = useState(1);
 
   return (
-    <section className="py-[30px] sm:py-10 md:py-[50px] xl:py-[70px] 2xl:py-[100px]">
+    <section className="py-[30px] sm:py-10 md:py-[50px] xl:py-[50px] 2xl:py-[60px]">
       <div className="container">
         {/* Section Head */}
         <div className="mb-5 sm:mb-[30px] text-center">
-          <span className="subtitle-badge">Best Doctors</span>
-          <h2 className="text-2xl sm:text-[32px] lg:text-[38px] 2xl:text-5xl font-bold capitalize leading-[1.3]">
+          <span data-reveal data-reveal-delay="0" className="subtitle-badge">Best Doctors</span>
+          <h2 data-reveal data-reveal-delay="100" className="text-2xl sm:text-[32px] lg:text-[38px] 2xl:text-5xl font-bold capitalize leading-[1.3]">
             Our Specialist Doctors
           </h2>
         </div>
 
         {/* Doctor Cards */}
-        <div className="row">
+        <div className="row justify-center">
           {doctors.map((doctor, index) => (
             <div
               key={doctor.name}
+              data-reveal data-reveal-delay={`${200 + index * 100}`}
               className="xl:w-1/4 sm:w-1/2 w-full mb-[30px] cursor-pointer"
               onMouseEnter={() => setActiveIndex(index)}
             >
-              <div className="pt-[30px] bg-white rounded-2xl overflow-hidden relative">
+              <div className="pt-[0px] bg-white rounded-2xl overflow-hidden relative">
                 {/* Image */}
                 <div className="relative overflow-hidden rounded-2xl">
                   <img
                     src={doctor.image}
                     alt={doctor.name}
-                    className="w-full"
+                    className="h-[410px] w-full object-cover"
                   />
                   {/* Gradient overlay on active */}
                   <div
@@ -70,8 +64,7 @@ export default function Doctors() {
                       activeIndex === index ? "opacity-80" : "opacity-0"
                     }`}
                     style={{
-                      background:
-                        "linear-gradient(180deg, rgba(239, 87, 141, 0.7) 0%, rgba(255, 140, 112, 0.7) 100%)",
+                      background: "var(--gradient-primary-180)",
                     }}
                   />
 
@@ -88,6 +81,8 @@ export default function Doctors() {
                         <a
                           className="text-[var(--primary)] w-[46px] h-[46px] flex items-center justify-center rounded-full bg-white hover:bg-[var(--primary)] hover:text-white transition-colors"
                           href={social.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
                         >
                           <i className={social.icon} />
                         </a>

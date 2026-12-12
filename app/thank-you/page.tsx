@@ -37,10 +37,10 @@ export default function ThankYou() {
           <p className="text-sm sm:text-base text-[var(--body)] leading-[1.7] max-w-[540px] mx-auto mb-10">
             If you need to speak with us sooner, call us at{" "}
             <a
-              href="tel:+916301889254"
+              href="tel:+919247599953"
               className="text-[var(--primary)] font-semibold hover:underline"
             >
-              +91 6301889254
+              +91 9247599953
             </a>
           </p>
         </div>
