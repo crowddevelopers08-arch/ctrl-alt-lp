@@ -32,6 +32,10 @@
     --gradient-primary-180: linear-gradient(180deg, #FF5152 0%, #FFB266 100%);
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     font-family: var(--font-montserrat, "Montserrat", sans-serif);
     color: var(--body-color);
@@ -104,6 +108,35 @@
     font-size: 18px;
   }
 
+  /* Pain-management CTA: adapted from the supplied second button style. */
+  .pain-button {
+    position: relative;
+    z-index: 0;
+    isolation: isolate;
+    overflow: hidden;
+    border: 0;
+    border-radius: 999px !important;
+    background: var(--primary) !important;
+    color: #fff !important;
+    transition: color 0.5s ease, transform 0.25s ease;
+  }
+  .pain-button::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0 -20%;
+    content: "";
+    background: #fff;
+    transform: skewX(-45deg) scaleX(0);
+    transition: transform 0.5s ease;
+  }
+  .pain-button:hover {
+    color: var(--secondary) !important;
+    transform: translateY(-1px);
+  }
+  .pain-button:hover::after {
+    transform: skewX(-45deg) scaleX(1);
+  }
+
   .subtitle-badge {
     display: inline-block;
     padding: 5px 15px;
@@ -131,6 +164,22 @@
     animation: hero-highlights-scroll 28s linear infinite;
   }
 
+  .story-marquee-track {
+    animation: story-marquee-scroll 42s linear infinite;
+  }
+
+  .story-marquee-track:hover {
+    animation-play-state: paused;
+  }
+
+  .recovery-marquee-track {
+    animation: recovery-marquee-scroll 48s linear infinite;
+  }
+
+  .recovery-marquee-track:hover {
+    animation-play-state: paused;
+  }
+
   .hero-highlights:hover .hero-highlights-track {
     animation-play-state: paused;
   }
@@ -139,8 +188,25 @@
     to { transform: translateX(-50%); }
   }
 
+  @keyframes story-marquee-scroll {
+    to { transform: translateX(-50%); }
+  }
+
+  @keyframes recovery-marquee-scroll {
+    to { transform: translateX(-50%); }
+  }
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  @keyframes story-content-enter {
+    from { opacity: 0; transform: translateX(24px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .hero-highlights-track { animation: none; }
+    .hero-highlights-track, .story-marquee-track, .recovery-marquee-track { animation: none; }
   }
 
   .shadow-card {

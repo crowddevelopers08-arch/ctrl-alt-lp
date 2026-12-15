@@ -13,6 +13,18 @@ export default function ScrollAnimations() {
   }, []);
 
   useEffect(() => {
+    // Pain Management: reveal the individual titles, text, images, cards, forms and CTAs,
+    // while retaining this page's existing shared reveal system.
+    const painManagementElements = document.querySelectorAll<HTMLElement>(
+      '[data-pain-management] section :is(h1, h2, h3, p, img, article, form, a.pain-button, button.pain-button)'
+    );
+
+    painManagementElements.forEach((element, index) => {
+      if (element.hasAttribute("data-reveal")) return;
+      element.dataset.reveal = "";
+      element.dataset.revealDelay = String((index % 5) * 80);
+    });
+
     const elements = document.querySelectorAll("[data-reveal]");
 
     const observer = new IntersectionObserver(
