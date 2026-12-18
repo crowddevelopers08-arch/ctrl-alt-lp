@@ -13,13 +13,13 @@ export default function ScrollAnimations() {
   }, []);
 
   useEffect(() => {
-    // Pain Management: reveal the individual titles, text, images, cards, forms and CTAs,
-    // while retaining this page's existing shared reveal system.
-    const painManagementElements = document.querySelectorAll<HTMLElement>(
-      '[data-pain-management] section :is(h1, h2, h3, p, img, article, form, a.pain-button, button.pain-button)'
+    // Reveal the individual titles, text, images, cards, forms and CTAs on both
+    // campaign pages, while retaining their existing explicit reveal timings.
+    const campaignElements = document.querySelectorAll<HTMLElement>(
+      '[data-pain-management] section :is(h1, h2, h3, p, img, article, form, a.pain-button, button.pain-button), [data-deaddiction] section :is(h1, h2, h3, p, img, article, form, a.deaddiction-button, button[type="submit"])'
     );
 
-    painManagementElements.forEach((element, index) => {
+    campaignElements.forEach((element, index) => {
       if (element.hasAttribute("data-reveal")) return;
       element.dataset.reveal = "";
       element.dataset.revealDelay = String((index % 5) * 80);
@@ -27,21 +27,35 @@ export default function ScrollAnimations() {
 
     const elements = document.querySelectorAll("[data-reveal]");
 
+    const reveal = (element: Element) => {
+      const el = element as HTMLElement;
+      const delay = parseInt(el.dataset.revealDelay || "0", 10);
+      window.setTimeout(() => el.classList.add("revealed"), delay);
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            const el = entry.target as HTMLElement;
-            const delay = parseInt(el.dataset.revealDelay || "0", 10);
-            setTimeout(() => el.classList.add("revealed"), delay);
-            observer.unobserve(el);
+            reveal(entry.target);
+            observer.unobserve(entry.target);
           }
         });
       },
       { threshold: 0.15 }
     );
 
-    elements.forEach((el) => observer.observe(el));
+    elements.forEach((el) => {
+      observer.observe(el);
+
+      // The hero is initially visible, so reveal it immediately instead of
+      // waiting for a later scroll observer callback.
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        reveal(el);
+        observer.unobserve(el);
+      }
+    });
     return () => observer.disconnect();
   }, []);
 

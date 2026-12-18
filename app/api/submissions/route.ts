@@ -84,7 +84,7 @@ function getSheetWebhookUrl() {
 async function pushToSheet(body: SubmissionBody, timestamp: string, telecrmStatus: string) {
   const url = getSheetWebhookUrl();
   if (!url) return null;
-  const sheetName = body.formName === 'pain-management-leads' ? 'pain-management-lp' : 'ctrl-alt-lp';
+  const sheetName = body.formName === 'pain-management-leads' ? 'pain-management-lp' : body.formName === 'deaddiction-leads' ? 'ctrl-al-deaddiction' : 'ctrl-alt-lp';
 
   const row = [
     timestamp,
