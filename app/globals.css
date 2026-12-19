@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-primary: #FF5152;
-  --color-primary-dark: #E84132;
-  --color-secondary: #171313;
-  --color-secondary-dark: #000000;
-  --color-body: #645352;
-  --color-heading: #171313;
-  --color-light: #FFF4EB;
+  --color-primary: #D47A42;
+  --color-primary-dark: #B86234;
+  --color-secondary: #1C3230;
+  --color-secondary-dark: #0E1E1C;
+  --color-body: #6B7E78;
+  --color-heading: #1C3230;
+  --color-light: #F5F0E8;
   --font-sans: var(--font-montserrat);
   --breakpoint-sm: 576px;
   --breakpoint-md: 768px;
@@ -18,18 +18,18 @@
 
 @layer base {
   :root {
-    --primary: #FF5152;
-    --primary-dark: #E84132;
-    --primary-rgb: 255, 81, 82;
-    --secondary: #171313;
-    --secondary-dark: #000000;
-    --secondary-rgb: 23, 19, 19;
-    --body-color: #645352;
-    --heading-color: #171313;
-    --light-bg: #FFF4EB;
-    --accent: #FFB266;
-    --gradient-primary: linear-gradient(90deg, #FF5152 0%, #FFB266 100%);
-    --gradient-primary-180: linear-gradient(180deg, #FF5152 0%, #FFB266 100%);
+    --primary: #D47A42;
+    --primary-dark: #B86234;
+    --primary-rgb: 212, 122, 66;
+    --secondary: #1C3230;
+    --secondary-dark: #0E1E1C;
+    --secondary-rgb: 28, 50, 48;
+    --body-color: #6B7E78;
+    --heading-color: #1C3230;
+    --light-bg: #F5F0E8;
+    --accent: #E8A44C;
+    --gradient-primary: linear-gradient(90deg, #D47A42 0%, #E8A44C 100%);
+    --gradient-primary-180: linear-gradient(180deg, #D47A42 0%, #E8A44C 100%);
   }
 
   html {

@@ -19,8 +19,8 @@ var HEADERS = [
   'Source',
   'Name',
   'Phone',
-  'Challenge',
-  'Preferred Time',
+  'Concern',
+  'City',
   'URL',
   'TeleCRM',
 ];
@@ -44,8 +44,8 @@ function doPost(e) {
       data.source || '',
       data.name || '',
       data.phone || '',
-      data.challenge || '',
-      data.preferredTime || '',
+      data.concern || data.challenge || '',
+      data.city || '',
       data.pageUrl || data.url || '',
       data.telecrm || '',
     ];

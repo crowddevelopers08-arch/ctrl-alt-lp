@@ -10,8 +10,8 @@ const HEADERS = [
   'Source',
   'Name',
   'Phone',
-  'Challenge',
-  'Preferred Time',
+  'Concern',
+  'City',
   'URL',
   'TeleCRM',
 ];
@@ -21,8 +21,8 @@ type SubmissionBody = {
   source: string;
   name: string;
   phone: string;
-  challenge: string;
-  preferredTime: string;
+  concern: string;
+  city: string;
   pageUrl: string;
 };
 
@@ -43,8 +43,8 @@ function normalizeSubmission(body: Record<string, unknown>): SubmissionBody {
     source: toText(body.source) || 'ctrl-alt-heal-sparsh',
     name: toText(body.name),
     phone: toText(body.phone),
-    challenge: toText(body.challenge),
-    preferredTime: toText(body.preferredTime),
+    concern: toText(body.concern) || toText(body.challenge),
+    city: toText(body.city),
     pageUrl: toText(body.pageUrl),
   };
 }
@@ -84,7 +84,7 @@ function getSheetWebhookUrl() {
 async function pushToSheet(body: SubmissionBody, timestamp: string, telecrmStatus: string) {
   const url = getSheetWebhookUrl();
   if (!url) return null;
-  const sheetName = body.formName === 'pain-management-leads' ? 'pain-management-lp' : body.formName === 'deaddiction-leads' ? 'ctrl-al-deaddiction' : 'ctrl-alt-lp';
+  const sheetName = body.formName === 'pain-management-leads' ? 'pain-management-lp' : body.formName === 'deaddiction-leads' ? 'ctrl-al-deaddiction' : body.formName === 'sparsh-wellness-leads' ? 'sparsh-wellness-lp' : 'ctrl-alt-lp';
 
   const row = [
     timestamp,
@@ -92,8 +92,8 @@ async function pushToSheet(body: SubmissionBody, timestamp: string, telecrmStatu
     body.source,
     body.name,
     body.phone,
-    body.challenge,
-    body.preferredTime,
+    body.concern,
+    body.city,
     body.pageUrl,
     telecrmStatus,
   ];
@@ -108,8 +108,8 @@ async function pushToSheet(body: SubmissionBody, timestamp: string, telecrmStatu
       source: body.source,
       name: body.name,
       phone: body.phone,
-      challenge: body.challenge,
-      preferredTime: body.preferredTime,
+      concern: body.concern,
+      city: body.city,
       pageUrl: body.pageUrl,
       url: body.pageUrl,
       telecrm: telecrmStatus,
@@ -168,8 +168,8 @@ async function pushToTeleCRM(body: SubmissionBody): Promise<TelecrmResponse | nu
     `Source: ${body.source || 'Website'}`,
     `Name: ${body.name || 'Not specified'}`,
     `Phone: ${body.phone || 'Not specified'}`,
-    `Challenge: ${body.challenge || 'Not specified'}`,
-    `Preferred Time: ${body.preferredTime || 'Not specified'}`,
+    `Concern: ${body.concern || 'Not specified'}`,
+    `City: ${body.city || 'Not specified'}`,
     `URL: ${body.pageUrl || 'Not specified'}`,
   ].join(' | ');
 
@@ -181,8 +181,8 @@ async function pushToTeleCRM(body: SubmissionBody): Promise<TelecrmResponse | nu
       { type: 'SYSTEM_NOTE', text: `Source: ${body.source || 'Website'}` },
       { type: 'SYSTEM_NOTE', text: `Name: ${body.name || 'Not specified'}` },
       { type: 'SYSTEM_NOTE', text: `Phone: ${body.phone || 'Not specified'}` },
-      { type: 'SYSTEM_NOTE', text: `Challenge: ${body.challenge || 'Not specified'}` },
-      { type: 'SYSTEM_NOTE', text: `Preferred Time: ${body.preferredTime || 'Not specified'}` },
+      { type: 'SYSTEM_NOTE', text: `Concern: ${body.concern || 'Not specified'}` },
+      { type: 'SYSTEM_NOTE', text: `City: ${body.city || 'Not specified'}` },
       { type: 'SYSTEM_NOTE', text: `URL: ${body.pageUrl || 'Not specified'}` },
     ],
   };
@@ -261,8 +261,8 @@ async function syncLead(body: SubmissionBody, timestamp: string) {
     body.source,
     body.name,
     body.phone,
-    body.challenge,
-    body.preferredTime,
+    body.concern,
+    body.city,
     body.pageUrl,
     telecrmStatus,
   ];
