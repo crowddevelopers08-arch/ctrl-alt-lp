@@ -13,8 +13,6 @@ export default function ScrollAnimations() {
   }, []);
 
   useEffect(() => {
-    // Reveal the individual titles, text, images, cards, forms and CTAs on both
-    // campaign pages, while retaining their existing explicit reveal timings.
     const campaignElements = document.querySelectorAll<HTMLElement>(
       '[data-pain-management] section :is(h1, h2, h3, p, img, article, form, a.pain-button, button.pain-button), [data-deaddiction] section :is(h1, h2, h3, p, img, article, form, a.deaddiction-button, button[type="submit"])'
     );
@@ -23,6 +21,17 @@ export default function ScrollAnimations() {
       if (element.hasAttribute("data-reveal")) return;
       element.dataset.reveal = "";
       element.dataset.revealDelay = String((index % 5) * 80);
+    });
+
+    const genericElements = document.querySelectorAll<HTMLElement>(
+      'section :is(h1, h2, h3, p, img, article, form, button[type="submit"], a[href="#contact"])'
+    );
+
+    genericElements.forEach((el, i) => {
+      if (el.hasAttribute("data-reveal")) return;
+      if (el.closest("[data-pain-management]") || el.closest("[data-deaddiction]")) return;
+      el.dataset.reveal = "";
+      el.dataset.revealDelay = String((i % 5) * 80);
     });
 
     const elements = document.querySelectorAll("[data-reveal]");

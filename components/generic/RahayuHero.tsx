@@ -100,7 +100,7 @@ export default function RahayuHero() {
         <div className="absolute inset-0 bg-[var(--secondary)]/75" />
 
         {/* Mobile: label+paragraph shown FIRST (order-1), hidden on lg */}
-        <div className="relative z-10 order-1 px-4 pt-8 sm:px-[61px] sm:pt-[50px] lg:hidden">
+        <div className="relative z-10 order-1 animate-[slideUp_0.8s_ease-out_both] px-4 pt-8 sm:px-[61px] sm:pt-[50px] lg:hidden">
           <p className="font-serif text-[12px] font-bold uppercase tracking-[.02em] text-[var(--accent)] sm:text-[14px]">
             Experience Ayurvedic Wellness with a Comfortable Residential Stay
           </p>
@@ -113,7 +113,7 @@ export default function RahayuHero() {
         </div>
 
         {/* Image slideshow: order-2 on mobile, order-1 on lg (left column) */}
-        <div className="relative z-10 order-2 flex flex-col px-4 py-5 sm:px-[61px] sm:py-[50px] lg:order-1 lg:py-[50px]">
+        <div className="relative z-10 order-2 flex flex-col animate-[slideLeft_0.9s_ease-out_both] px-4 py-5 sm:px-[61px] sm:py-[50px] lg:order-1 lg:py-[50px]">
           <div className="relative h-[220px] w-full overflow-hidden rounded-tl-[14px] rounded-br-[14px] rounded-tr-[60px] sm:h-[360px] sm:rounded-tl-[20px] sm:rounded-br-[20px] sm:rounded-tr-[145px] lg:h-[400px]">
             {heroSlides.map((slide, i) => (
               <img
@@ -154,7 +154,7 @@ export default function RahayuHero() {
         </div>
 
         {/* Title + Form: order-3 on mobile, order-2 on lg (right column) */}
-        <div className="relative z-10 order-3 flex min-w-0 flex-col justify-center px-4 py-6 sm:px-14 sm:py-[50px] lg:order-2 lg:px-[45px] xl:px-[62px]">
+        <div className="relative z-10 order-3 flex min-w-0 flex-col justify-center animate-[slideRight_0.9s_ease-out_0.2s_both] px-4 py-6 sm:px-14 sm:py-[50px] lg:order-2 lg:px-[45px] xl:px-[62px]">
           <h1 className="mb-4 max-w-[600px] font-serif text-[26px] leading-[1.1] tracking-[-.035em] text-white sm:mb-6 sm:text-[40px] xl:text-[46px]">
             A Holistic Approach Towards Pain Management Through{" "}
             <span className="relative inline-block text-[var(--accent)]">

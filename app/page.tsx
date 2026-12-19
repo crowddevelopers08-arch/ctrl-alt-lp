@@ -41,16 +41,16 @@
 import Doctors from "@/components/generic/Doctors";
 import FAQ from "@/components/generic/FAQ";
 import Footer from "@/components/generic/Footer";
-// import Footer from "@/components/generic/Footer";
 import ProcessSteps from "@/components/generic/ProcessSteps";
 import RahayuHero from "@/components/generic/RahayuHero";
 import RecoveryServices from "@/components/generic/recoveryservices";
-import NumbersSpeak from "@/components/generic/Treatment";
 import TreatmentCards from "@/components/generic/TreatmentCards";
+import ScrollAnimations from "@/components/ScrollAnimations";
 
 export default function Home() {
   return (
     <>
+      <ScrollAnimations />
       <RahayuHero />
       <TreatmentCards />
       <RecoveryServices />
